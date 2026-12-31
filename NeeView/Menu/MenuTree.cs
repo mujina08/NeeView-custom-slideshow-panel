@@ -105,6 +105,7 @@ namespace NeeView
                     new TreeListNode<MenuElement>(new CommandMenuElement() { CommandName = "ToggleVisibleHistoryList" }),
                     new TreeListNode<MenuElement>(new CommandMenuElement() { CommandName = "ToggleVisibleFileInfo" }),
                     new TreeListNode<MenuElement>(new CommandMenuElement() { CommandName = "ToggleVisibleNavigator" }),
+                    new TreeListNode<MenuElement>(new CommandMenuElement() { CommandName = "ToggleVisibleSlideShowPanel" }),
                     new TreeListNode<MenuElement>(new CommandMenuElement() { CommandName = "ToggleVisibleEffectInfo" }),
                     new TreeListNode<MenuElement>(new CommandMenuElement() { CommandName = "ToggleVisibleSideBar" }),
                     new TreeListNode<MenuElement>(new CommandMenuElement() { CommandName = "ToggleHideLeftPanel" }),

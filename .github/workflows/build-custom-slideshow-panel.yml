@@ -1,0 +1,37 @@
+name: Build custom slideshow panel
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - custom-slideshow-panel
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build custom NeeView
+        shell: pwsh
+        run: ./Build-Custom.ps1 -Zip
+
+      - name: Upload custom NeeView
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeeView-custom-slideshow-panel
+          path: artifacts/NeeView-custom-slideshow-panel.zip
+          if-no-files-found: error
+          retention-days: 7

@@ -46,7 +46,7 @@ namespace NeeView
                     new LayoutDockPanelLayout(Orientation.Vertical, [nameof(FileInformationPanel)]),
                     new LayoutDockPanelLayout(Orientation.Vertical, [nameof(NavigatePanel)]),
                     new LayoutDockPanelLayout(Orientation.Vertical, [nameof(ImageEffectPanel)]),
-                    new LayoutDockPanelLayout(Orientation.Vertical, [nameof(BookmarkPanel)]),
+                    new LayoutDockPanelLayout(Orientation.Vertical, [nameof(SlideShowPanel), nameof(BookmarkPanel)]),
                     new LayoutDockPanelLayout(Orientation.Vertical, [nameof(PlaylistPanel)]),
                 ]
             }
@@ -97,6 +97,10 @@ namespace NeeView
 
             PanelsSource = SidePanelFactory.CreatePanels(panelKeys).ToDictionary(e => e.TypeCode, e => e);
             Panels = LayoutPanelFactory.CreatePanels(PanelsSource.Values).ToDictionary(e => e.Key, e => e);
+
+            // スライドショーパネルは操作部品だけなので、初期高さは小さくする。
+            // 保存済みレイアウトがある場合は Restore 側の値で上書きされる。
+            Panels[nameof(SlideShowPanel)].GridLength = new GridLength(150.0);
 
             LeftDock = new LayoutDockPanelContent(this);
             LeftDock.Restore(_defaultDocs[LeftDockLabel]);
@@ -255,8 +259,78 @@ namespace NeeView
         {
             if (_initialized)
             {
-                Restore(Config.Current.Panels.Layout);
+                Restore(PrepareRestoreMemento(Config.Current.Panels.Layout));
             }
+        }
+
+        private static LayoutPanelManagerMemento? PrepareRestoreMemento(LayoutPanelManagerMemento? memento)
+        {
+            if (memento?.Docks is null)
+            {
+                return memento;
+            }
+
+            foreach (var dock in memento.Docks.Values)
+            {
+                NormalizePanelLayout(dock);
+            }
+
+            var panelKeys = memento.Docks.Values
+                .SelectMany(e => e.PanelLayout)
+                .SelectMany(e => e.Panels)
+                .Concat(memento.Windows?.Panels ?? [])
+                .ToList();
+
+            // 既に配置済みなら、ユーザーが決めた配置をそのまま尊重する。
+            if (panelKeys.Contains(nameof(SlideShowPanel)))
+            {
+                return memento;
+            }
+
+            if (!memento.Docks.TryGetValue(RightDockLabel, out var rightDock))
+            {
+                return memento;
+            }
+
+            var bookmarkLayout = rightDock.PanelLayout
+                .FirstOrDefault(e => e.Panels.Contains(nameof(BookmarkPanel)));
+            if (bookmarkLayout is null)
+            {
+                return memento;
+            }
+
+            // 旧バージョンのレイアウトにはスライドショーパネルがないため、
+            // 初回だけブックマークの直上へ差し込む。
+            var bookmarkIndex = bookmarkLayout.Panels.IndexOf(nameof(BookmarkPanel));
+            bookmarkLayout.Panels.Insert(bookmarkIndex, nameof(SlideShowPanel));
+
+            if (bookmarkLayout.Panels.Count == 2)
+            {
+                bookmarkLayout.Orientation = Orientation.Vertical;
+            }
+
+            return memento;
+        }
+
+        private static void NormalizePanelLayout(LayoutDockPanelContentMemento memento)
+        {
+#pragma warning disable CS0612 // 型またはメンバーが旧型式です
+            if (memento.PanelLayoutV1 is not null && !memento.PanelLayout.Any())
+            {
+                memento.PanelLayout = memento.PanelLayoutV1
+                    .Select(e => new LayoutDockPanelLayout(e.Orientation, e.Panels))
+                    .ToList();
+                memento.PanelLayoutV1 = null;
+            }
+
+            if (memento.PanenLayoutV0 is not null && !memento.PanelLayout.Any())
+            {
+                memento.PanelLayout = memento.PanenLayoutV0
+                    .Select(e => new LayoutDockPanelLayout(Orientation.Vertical, e))
+                    .ToList();
+                memento.PanenLayoutV0 = null;
+            }
+#pragma warning restore CS0612 // 型またはメンバーが旧型式です
         }
 
         /// <summary>

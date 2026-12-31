@@ -176,6 +176,7 @@ namespace NeeView
                 new ToggleVisibleHistoryListCommand(),
                 new ToggleVisibleFileInfoCommand(),
                 new ToggleVisibleNavigatorCommand(),
+                new ToggleVisibleSlideShowPanelCommand(),
                 new ToggleVisibleEffectInfoCommand(),
                 new ToggleVisibleFoldersTreeCommand(),
                 new ToggleVisibleContentsTreeCommand(),

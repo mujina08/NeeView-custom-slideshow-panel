@@ -67,6 +67,15 @@
         </DrawingImage.Drawing>
     </DrawingImage>
 
+    <DrawingImage x:Key="pic_slideshow_24px">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="{StaticResource g_rect960x960}" />
+                <GeometryDrawing Brush="{DynamicResource SideBar.Foreground}" Pen="{x:Null}" Geometry="{StaticResource g_slideshow_24px}" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
     <DrawingImage x:Key="pic_playlist_24px">
         <DrawingImage.Drawing>
             <DrawingGroup>

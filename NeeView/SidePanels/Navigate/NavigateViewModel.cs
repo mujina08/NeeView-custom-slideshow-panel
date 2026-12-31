@@ -29,15 +29,7 @@ namespace NeeView
             Config.Current.Navigator.PropertyChanged += NavigatorConfig_PropertyChanged;
 
             MoreMenuDescription = new NavigateMoreMenuDescription();
-
-            Config.Current.SlideShow.SubscribePropertyChanged(nameof(SlideShowConfig.SlideShowInterval), (s, e) =>
-            {
-                OnPropertyChanged(nameof(SlideShowInterval));
-            });
         }
-
-        public SlideShowConfig SlideShowConfig => Config.Current.SlideShow;
-        public SlideShow SlideShow => SlideShow.Current;
 
         public bool IsVisibleThumbnail
         {
@@ -53,12 +45,6 @@ namespace NeeView
         public bool IsVisibleControlBar
         {
             get => Config.Current.Navigator.IsVisibleControlBar;
-        }
-
-        public double SlideShowInterval
-        {
-            get => Config.Current.SlideShow.SlideShowInterval;
-            set => Config.Current.SlideShow.SlideShowInterval = value;
         }
 
         public double Angle
@@ -378,12 +364,6 @@ namespace NeeView
         {
             var tick = 1.0;
             Angle = MathUtility.Snap(Angle + delta * tick, tick);
-        }
-
-        public void AddSlideShowIntervalTick(int delta)
-        {
-            var tick = 1.0;
-            SlideShowInterval = MathUtility.Snap(SlideShowInterval + delta * tick, tick);
         }
 
 

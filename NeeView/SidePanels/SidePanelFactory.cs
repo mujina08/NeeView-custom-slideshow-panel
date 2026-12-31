@@ -21,6 +21,7 @@ namespace NeeView
                 nameof(FileInformationPanel) => new FileInformationPanel(FileInformation.Current),
                 nameof(NavigatePanel) => new NavigatePanel(NavigateModel.Current),
                 nameof(ImageEffectPanel) => new ImageEffectPanel(),
+                nameof(SlideShowPanel) => new SlideShowPanel(),
                 nameof(BookmarkPanel) => new BookmarkPanel(BookmarkFolderList.Current),
                 nameof(PageListPanel) => new PageListPanel(PageList.Current),
                 nameof(PlaylistPanel) => new PlaylistPanel(PlaylistHub.Current),

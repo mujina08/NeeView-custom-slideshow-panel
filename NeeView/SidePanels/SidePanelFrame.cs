@@ -78,6 +78,7 @@ namespace NeeView
             OnPropertyChanged(nameof(IsVisibleFileInfo));
             OnPropertyChanged(nameof(IsVisibleEffectInfo));
             OnPropertyChanged(nameof(IsVisibleNavigator));
+            OnPropertyChanged(nameof(IsVisibleSlideShowPanel));
             OnPropertyChanged(nameof(IsVisiblePlaylist));
         }
 
@@ -181,6 +182,29 @@ namespace NeeView
         public bool ToggleVisibleNavigator(bool byMenu)
         {
             return ToggleVisiblePanel(nameof(NavigatePanel), byMenu);
+        }
+
+
+        // スライドショーパネル表示ON/OFF
+        public bool IsVisibleSlideShowPanel
+        {
+            get { return IsVisiblePanel(nameof(SlideShowPanel)); }
+            set { SetVisiblePanel(nameof(SlideShowPanel), value); }
+        }
+
+        public bool GetVisibleSlideShowPanel(bool byMenu)
+        {
+            return GetVisiblePanel(nameof(SlideShowPanel), byMenu);
+        }
+
+        public void SetVisibleSlideShowPanel(bool isVisible, bool flush)
+        {
+            SetVisiblePanel(nameof(SlideShowPanel), isVisible);
+        }
+
+        public bool ToggleVisibleSlideShowPanel(bool byMenu)
+        {
+            return ToggleVisiblePanel(nameof(SlideShowPanel), byMenu);
         }
 
 
